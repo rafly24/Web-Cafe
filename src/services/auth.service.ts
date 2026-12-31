@@ -1,4 +1,11 @@
+import { environment } from "../constants/environments";
+import type { Ilogin } from "../types/auth";
 import { fetchAPI } from "../utils/fetch";
-export const login = async () => {
-  const result = await fetchAPI();
+
+export const login = async (payload: Ilogin) => {
+  const result = await fetchAPI(`${environment.API_URL}/auth/login`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return result;
 };

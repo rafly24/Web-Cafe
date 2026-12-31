@@ -2,6 +2,9 @@ import styles from "./Login.module.css";
 import Input from "../../ui/Input";
 import Button from "../../ui/Button";
 import type { SubmitEvent } from "react";
+import { login } from "../../../services/auth.service";
+import { setLocalStorage } from "../../../utils/storage";
+import { Navigate } from "react-router-dom";
 const Login = () => {
   const handlelogin = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -10,7 +13,9 @@ const Login = () => {
       email: form.email.value,
       password: form.password.value,
     };
-    const result = login(payload);
+    const result = await login(payload);
+    setLocalStorage("auth", result.token);
+    return <Navigate to="/orders" replace />;
   };
   return (
     <main className={styles.login}>
